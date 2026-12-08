@@ -10,7 +10,7 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X idips/internal/app.Versi
 FROM golang:1.26-alpine AS wireproxy
 RUN GOBIN=/out go install github.com/pufferffish/wireproxy/cmd/wireproxy@v1.0.10
 
-FROM alpine:3.24 AS iptoasn
+FROM alpine:3.25 AS iptoasn
 ARG IPTOASN_DB_URL=https://iptoasn.com/data/ip2asn-combined.tsv.gz
 ARG IPTOASN_CACHE_BUST=dev
 RUN apk add --no-cache ca-certificates curl \
@@ -21,7 +21,7 @@ RUN apk add --no-cache ca-certificates curl \
          -o /out/ip2asn-combined.tsv.gz \
     && gzip -t /out/ip2asn-combined.tsv.gz
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates tzdata \
     && mkdir -p /data /usr/share/idips
 COPY --from=build /out/idips /usr/local/bin/idips
